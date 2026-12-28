@@ -11,8 +11,8 @@ android {
         applicationId = "com.azayn.standby"
         minSdk = 31
         targetSdk = 37
-        versionCode = 2
-        versionName = "0.1"
+        versionCode = 3
+        versionName = "0.2"
     }
 
     buildFeatures {
@@ -32,5 +32,8 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.activity.compose)
     implementation(libs.lifecycle.runtime.compose)
+    implementation(libs.core.ktx)
     testImplementation(libs.junit)
+    // The Android stubs of org.json do nothing in unit tests.
+    testImplementation(libs.json)
 }

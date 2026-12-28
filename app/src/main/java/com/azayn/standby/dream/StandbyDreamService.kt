@@ -10,7 +10,9 @@ import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
+import com.azayn.standby.power.StandbySession
 import com.azayn.standby.standby.StandbyScreen
+import com.azayn.standby.standby.setNightBrightness
 
 /** Runs [StandbyScreen] as Android's screensaver, supplying the owners Compose normally gets from an activity. */
 class StandbyDreamService : DreamService(), LifecycleOwner, SavedStateRegistryOwner {
@@ -32,15 +34,22 @@ class StandbyDreamService : DreamService(), LifecycleOwner, SavedStateRegistryOw
         isFullscreen = true
         window.decorView.setViewTreeLifecycleOwner(this)
         window.decorView.setViewTreeSavedStateRegistryOwner(this)
-        setContentView(ComposeView(this).apply { setContent { StandbyScreen(onExit = ::wakeUp) } })
+        setContentView(ComposeView(this).apply { setContent { StandbyScreen(onExit = ::exit, onNight = window::setNightBrightness) } })
     }
 
     override fun onDreamingStarted() {
         super.onDreamingStarted()
         lifecycleRegistry.currentState = Lifecycle.State.RESUMED
+        StandbySession.shown()
+    }
+
+    private fun exit() {
+        StandbySession.exited()
+        wakeUp()
     }
 
     override fun onDreamingStopped() {
+        StandbySession.hidden()
         lifecycleRegistry.currentState = Lifecycle.State.CREATED
         super.onDreamingStopped()
     }

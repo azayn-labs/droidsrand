@@ -1,8 +1,60 @@
 <resources>
     <string name="app_name">Standby</string>
-    <string name="setup_ready">Standby is on. Put your phone on the charger and let the screen time out. Pressing the power button shows your phone\'s own always-on display instead.</string>
-    <string name="setup_needed">Choose Standby as your screen saver and turn it on.</string>
-    <string name="setup_open_settings">Open screen saver settings</string>
     <string name="setup_preview">Preview</string>
+
+    <string name="power_title">Power button</string>
+    <string name="power_explain">While the phone is charging on its side, pressing the power button opens Standby. Press again to turn the screen off.</string>
+    <string name="power_needs_top">Standby needs permission to appear on top before this works.</string>
+    <string name="power_allow">Allow</string>
+    <string name="power_channel">Power button</string>
+    <string name="power_notification">Standby opens when you press the power button while charging</string>
+    <string name="setup_top_missing">Open Settings &gt; Apps &gt; Standby &gt; Appear on top</string>
+
+    <string name="setup_screensaver">Screen saver</string>
+    <string name="setup_screensaver_on">On. Standby also appears when the screen times out while charging.</string>
+    <string name="setup_screensaver_off">Choose Standby as your screen saver to see it when the screen times out while charging.</string>
+    <string name="setup_open_settings">Open screen saver settings</string>
     <string name="setup_settings_missing">Open Settings &gt; Display &gt; Screen saver</string>
+
+    <string name="weather_title">Weather</string>
+    <string name="weather_no_city">No city chosen yet.</string>
+    <string name="weather_city">Showing %1$s.</string>
+    <string name="weather_search">Search for a city</string>
+    <string name="weather_search_failed">Couldn\'t search. Check your internet connection.</string>
+    <string name="weather_no_match">No city found with that name.</string>
+    <string name="weather_credit">Weather data by Open-Meteo.com</string>
+    <string name="weather_choose_city">Choose a city for the weather in the Standby app</string>
+    <string name="weather_waiting">Waiting for the weather</string>
+    <string name="weather_updated">Updated %1$s</string>
+    <string name="sky_sunny">Sunny</string>
+    <string name="sky_clear">Clear</string>
+    <string name="sky_partly_cloudy">Partly cloudy</string>
+    <string name="sky_cloudy">Cloudy</string>
+    <string name="sky_fog">Fog</string>
+    <string name="sky_rain">Rain</string>
+    <string name="sky_snow">Snow</string>
+    <string name="sky_storm">Thunderstorm</string>
+
+    <string name="photos_title">Photos</string>
+    <string name="photos_none">Add photos to get a photo page.</string>
+    <plurals name="photos_count">
+        <item quantity="one">%d photo</item>
+        <item quantity="other">%d photos</item>
+    </plurals>
+    <string name="photos_add">Add photos</string>
+    <string name="photos_remove">Remove all</string>
+    <string name="photos_failed">Some photos couldn\'t be added.</string>
+
+    <string name="night_title">Night colours</string>
+    <string name="night_explain">Dim red, so it doesn\'t light up a dark room.</string>
+    <string name="night_auto">When dark</string>
+    <string name="night_always">Always</string>
+    <string name="night_never">Never</string>
+
+    <string name="world_title">World clock cities</string>
+    <string name="world_explain">Tap the map to move to the next city.</string>
+    <string name="world_today">Today</string>
+    <string name="world_tomorrow">Tomorrow</string>
+    <string name="world_yesterday">Yesterday</string>
+    <string name="world_offset">%1$s, %2$s h</string>
 </resources>
