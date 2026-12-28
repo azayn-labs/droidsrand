@@ -50,9 +50,9 @@ val FloatDigits: List<FloatDigit> by lazy {
             cubicTo(0.52f, 0.48f, 0.65f, 0.55f, 0.65f, 0.69f)
             cubicTo(0.65f, 0.96f, 0.19f, 0.97f, 0.11f, 0.73f)
         }),
-        digit(0.86f,
-            { moveTo(0.56f, EDGE); lineTo(0.12f, 0.68f); lineTo(0.75f, 0.68f) },
-            { moveTo(0.58f, EDGE); lineTo(0.58f, 1 - EDGE) },
+        digit(0.94f,
+            { moveTo(0.67f, EDGE); lineTo(0.12f, 0.71f); lineTo(0.83f, 0.71f) },
+            { moveTo(0.67f, EDGE); lineTo(0.67f, 1 - EDGE) },
         ),
         digit(0.76f, {
             moveTo(0.60f, EDGE); lineTo(0.22f, EDGE); lineTo(0.17f, 0.46f)
