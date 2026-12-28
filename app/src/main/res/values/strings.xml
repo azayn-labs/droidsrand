@@ -1,4 +1,8 @@
 <resources>
     <string name="app_name">Standby</string>
-    <string name="probe_name">Standby (test)</string>
+    <string name="setup_ready">Standby is on. Put your phone on the charger and let the screen time out. Pressing the power button shows your phone\'s own always-on display instead.</string>
+    <string name="setup_needed">Choose Standby as your screen saver and turn it on.</string>
+    <string name="setup_open_settings">Open screen saver settings</string>
+    <string name="setup_preview">Preview</string>
+    <string name="setup_settings_missing">Open Settings &gt; Display &gt; Screen saver</string>
 </resources>

@@ -4,7 +4,7 @@ Closed (cover screen 1080x2520), wired charging, Samsung Always On Display setti
 
 | Question | Result |
 |---|---|
-| Accepted as screensaver | Yes when set over ADB. Samsung's own settings list: not checked yet |
+| Accepted as screensaver | Yes when set over ADB. Also listed in Samsung settings: the owner selected it there (inferred from the changed setting) |
 | Starts on screen timeout | Yes, both unlocked and from the lock screen |
 | Starts on power button | No. Goes to Samsung's Always On Display, also when pressed during our screensaver |
 | Appears over the lock screen | Yes |
