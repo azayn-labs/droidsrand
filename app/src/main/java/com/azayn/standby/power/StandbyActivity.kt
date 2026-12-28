@@ -14,7 +14,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.azayn.standby.standby.StandbyScreen
-import com.azayn.standby.standby.setNightBrightness
+import com.azayn.standby.standby.setBrightness
 
 /** Standby as a normal full-screen page: over the lock screen after a power press, or as a preview. */
 class StandbyActivity : ComponentActivity() {
@@ -44,7 +44,7 @@ class StandbyActivity : ComponentActivity() {
                     StandbySession.exited()
                     finish()
                 },
-                onNight = window::setNightBrightness,
+                onBrightness = window::setBrightness,
             )
         }
     }

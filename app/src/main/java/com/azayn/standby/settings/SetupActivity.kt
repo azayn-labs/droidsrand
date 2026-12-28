@@ -1,10 +1,12 @@
 package com.azayn.standby.settings
 
+import android.app.TimePickerDialog
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
+import android.text.format.DateFormat
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -32,12 +34,14 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -48,6 +52,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
@@ -60,8 +66,14 @@ import com.azayn.standby.dream.StandbyDreamService
 import com.azayn.standby.photos.PhotoStore
 import com.azayn.standby.power.PowerButtonService
 import com.azayn.standby.power.StandbyActivity
+import com.azayn.standby.standby.brightnessToSlider
+import com.azayn.standby.standby.setBrightness
+import com.azayn.standby.standby.sliderToBrightness
 import com.azayn.standby.world.Cities
 import kotlinx.coroutines.launch
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
+import kotlin.math.roundToInt
 
 class SetupActivity : ComponentActivity() {
     private var screensaver by mutableStateOf(false)
@@ -89,7 +101,7 @@ class SetupActivity : ComponentActivity() {
                         }
                         WeatherSection(prefs)
                         PhotoSection()
-                        NightSection(prefs)
+                        NightSection(prefs, window::setBrightness)
                         CitySection(prefs)
                     }
                 }
@@ -206,16 +218,63 @@ private fun PhotoSection() = Section(R.string.photos_title) {
 }
 
 @Composable
-private fun NightSection(prefs: Prefs) = Section(R.string.night_title) {
+private fun NightSection(prefs: Prefs, setBrightness: (Float?) -> Unit) = Section(R.string.night_title) {
     var mode by remember { mutableStateOf(prefs.nightMode) }
-    Text(stringResource(R.string.night_explain))
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    var red by remember { mutableStateOf(prefs.nightRed) }
+    var start by remember { mutableStateOf(prefs.nightStart) }
+    var end by remember { mutableStateOf(prefs.nightEnd) }
+    var slider by remember { mutableFloatStateOf(brightnessToSlider(prefs.nightBrightness)) }
+
+    Text(stringResource(R.string.night_when))
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         listOf(
-            NightMode.AUTO to R.string.night_auto, NightMode.ALWAYS to R.string.night_always, NightMode.NEVER to R.string.night_never,
+            NightMode.AUTO to R.string.night_auto, NightMode.SCHEDULE to R.string.night_schedule,
+            NightMode.ALWAYS to R.string.night_always, NightMode.NEVER to R.string.night_never,
         ).forEach { (value, label) ->
             FilterChip(mode == value, { mode = value; prefs.nightMode = value }, { Text(stringResource(label)) })
         }
     }
+    if (mode == NightMode.NEVER) return@Section
+    if (mode == NightMode.SCHEDULE) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            TimeButton(R.string.night_from, start) { start = it; prefs.nightStart = it }
+            TimeButton(R.string.night_until, end) { end = it; prefs.nightEnd = it }
+        }
+    }
+
+    Text(stringResource(R.string.night_look))
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        listOf(true to R.string.night_red, false to R.string.night_dim_only).forEach { (value, label) ->
+            FilterChip(red == value, { red = value; prefs.nightRed = value }, { Text(stringResource(label)) })
+        }
+    }
+
+    val percent = (sliderToBrightness(slider) * 100).roundToInt()
+    val description = stringResource(R.string.night_brightness, percent)
+    Text(description)
+    Slider(
+        slider,
+        onValueChange = {
+            slider = it
+            setBrightness(sliderToBrightness(it)) // shows the real brightness while dragging
+        },
+        onValueChangeFinished = {
+            prefs.nightBrightness = sliderToBrightness(slider)
+            setBrightness(null)
+        },
+        modifier = Modifier.semantics { contentDescription = description },
+    )
+    Text(stringResource(R.string.night_brightness_hint), style = MaterialTheme.typography.bodySmall)
+}
+
+@Composable
+private fun TimeButton(label: Int, time: LocalTime, onPick: (LocalTime) -> Unit) {
+    val context = LocalContext.current
+    val is24Hour = DateFormat.is24HourFormat(context)
+    val shown = time.format(DateTimeFormatter.ofPattern(if (is24Hour) "HH:mm" else "h:mm a"))
+    OutlinedButton({
+        TimePickerDialog(context, { _, hour, minute -> onPick(LocalTime.of(hour, minute)) }, time.hour, time.minute, is24Hour).show()
+    }) { Text(stringResource(label, shown)) }
 }
 
 @Composable

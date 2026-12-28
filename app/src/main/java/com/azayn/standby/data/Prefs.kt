@@ -3,8 +3,9 @@ package com.azayn.standby.data
 import android.content.Context
 import androidx.core.content.edit
 import com.azayn.standby.world.DefaultCities
+import java.time.LocalTime
 
-enum class NightMode { AUTO, ALWAYS, NEVER }
+enum class NightMode { AUTO, SCHEDULE, ALWAYS, NEVER }
 
 /** Everything Standby remembers. */
 class Prefs(context: Context) {
@@ -17,6 +18,24 @@ class Prefs(context: Context) {
     var nightMode: NightMode
         get() = NightMode.entries.firstOrNull { it.name == store.getString("night", null) } ?: NightMode.AUTO
         set(value) = store.edit { putString("night", value.name) }
+
+    var nightStart: LocalTime
+        get() = LocalTime.ofSecondOfDay(store.getInt("night_start", 22 * 60) * 60L)
+        set(value) = store.edit { putInt("night_start", value.hour * 60 + value.minute) }
+
+    var nightEnd: LocalTime
+        get() = LocalTime.ofSecondOfDay(store.getInt("night_end", 7 * 60) * 60L)
+        set(value) = store.edit { putInt("night_end", value.hour * 60 + value.minute) }
+
+    /** False keeps the normal colours at night and only dims. */
+    var nightRed: Boolean
+        get() = store.getBoolean("night_red", true)
+        set(value) = store.edit { putBoolean("night_red", value) }
+
+    /** Screen brightness at night, 0 to 1. */
+    var nightBrightness: Float
+        get() = store.getFloat("night_brightness", 0.02f)
+        set(value) = store.edit { putFloat("night_brightness", value) }
 
     var fahrenheit: Boolean
         get() = store.getBoolean("fahrenheit", false)

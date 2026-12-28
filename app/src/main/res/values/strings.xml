@@ -45,11 +45,19 @@
     <string name="photos_remove">Remove all</string>
     <string name="photos_failed">Some photos couldn\'t be added.</string>
 
-    <string name="night_title">Night colours</string>
-    <string name="night_explain">Dim red, so it doesn\'t light up a dark room.</string>
+    <string name="night_title">Night mode</string>
+    <string name="night_when">When to switch</string>
     <string name="night_auto">When dark</string>
+    <string name="night_schedule">Schedule</string>
     <string name="night_always">Always</string>
     <string name="night_never">Never</string>
+    <string name="night_from">From %1$s</string>
+    <string name="night_until">Until %1$s</string>
+    <string name="night_look">Look</string>
+    <string name="night_red">Red and dim</string>
+    <string name="night_dim_only">Dim only</string>
+    <string name="night_brightness">Night brightness: %1$d%%</string>
+    <string name="night_brightness_hint">Your screen shows the chosen brightness while you drag.</string>
 
     <string name="world_title">World clock cities</string>
     <string name="world_explain">Tap the map to move to the next city.</string>

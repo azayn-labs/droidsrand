@@ -16,11 +16,21 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import com.azayn.standby.data.NightMode
+import com.azayn.standby.data.Prefs
 import kotlinx.coroutines.delay
+import java.time.LocalTime
+
+/** [now] should change once a minute. */
+@Composable
+fun rememberNight(prefs: Prefs, now: LocalTime): Boolean = when (remember { prefs.nightMode }) {
+    NightMode.AUTO -> rememberDark()
+    NightMode.SCHEDULE -> isInSchedule(now, remember { prefs.nightStart }, remember { prefs.nightEnd })
+    NightMode.ALWAYS -> true
+    NightMode.NEVER -> false
+}
 
 @Composable
-fun rememberNight(mode: NightMode): Boolean {
-    if (mode != NightMode.AUTO) return mode == NightMode.ALWAYS
+private fun rememberDark(): Boolean {
     val context = LocalContext.current
     val lux = remember { arrayOfNulls<Float>(1) }
     var night by remember { mutableStateOf(false) }
@@ -47,9 +57,9 @@ fun rememberNight(mode: NightMode): Boolean {
     return night
 }
 
-/** Very dim at night, otherwise whatever the phone uses. */
-fun Window.setNightBrightness(night: Boolean) {
+/** From 0 to 1, or null for whatever the phone uses. */
+fun Window.setBrightness(brightness: Float?) {
     attributes = attributes.apply {
-        screenBrightness = if (night) 0.02f else WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+        screenBrightness = brightness ?: WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
     }
 }

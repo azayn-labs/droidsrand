@@ -56,11 +56,9 @@ private enum class FullClock { FLOAT_VIOLET, FLOAT_CORAL, WORLD, CONDENSED }
 
 /** The whole standby experience. Knows nothing about what is hosting it. */
 @Composable
-fun StandbyScreen(onExit: () -> Unit, onNight: (Boolean) -> Unit, modifier: Modifier = Modifier) {
+fun StandbyScreen(onExit: () -> Unit, onBrightness: (Float?) -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val prefs = remember { Prefs(context) }
-    val night = rememberNight(remember { prefs.nightMode })
-    LaunchedEffect(night) { onNight(night) }
 
     var now by remember { mutableStateOf(LocalDateTime.now()) }
     LaunchedEffect(Unit) {
@@ -70,6 +68,9 @@ fun StandbyScreen(onExit: () -> Unit, onNight: (Boolean) -> Unit, modifier: Modi
         }
     }
     val minute by remember { derivedStateOf { now.truncatedTo(ChronoUnit.MINUTES) } }
+    val night = rememberNight(prefs, minute.toLocalTime())
+    val red = remember { prefs.nightRed }
+    LaunchedEffect(night) { onBrightness(if (night) prefs.nightBrightness else null) }
     var taps by remember { mutableIntStateOf(0) }
     val exit by rememberUpdatedState(onExit)
 
@@ -82,7 +83,7 @@ fun StandbyScreen(onExit: () -> Unit, onNight: (Boolean) -> Unit, modifier: Modi
         UprightBox(Modifier.fillMaxSize()) {
             val shift = burnInShift(minute.toLocalDate().toEpochDay() * 1440 + minute.hour * 60 + minute.minute)
             BoxWithConstraints(Modifier.fillMaxSize().offset(shift.x.dp, shift.y.dp)) {
-                val colors = if (night) NightColors else DayColors
+                val colors = if (night && red) NightColors else DayColors
                 if (maxWidth > maxHeight * 1.3f) {
                     Landscape(prefs, { now }, minute, taps, colors)
                 } else {
