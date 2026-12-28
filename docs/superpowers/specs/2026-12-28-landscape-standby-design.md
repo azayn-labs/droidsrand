@@ -48,7 +48,7 @@ no ads, accounts or analytics; working name "Standby", package `com.azayn.standb
 ### Visual targets (your reference images)
 
 Image files 1–7 are in the session scratchpad's sibling folder
-`/tmp/claude-1000/-home-ghost-work-azayn-aod/d5859c29-dcbe-512a-9995-c02eb3f78121/images/`.
+a temporary local folder.
 That folder is temporary: copy them to `docs/reference/` first, and keep them out of any public repo.
 
 | Ref | Screen | What must match |

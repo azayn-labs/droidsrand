@@ -1,0 +1,37 @@
+Copyright (c) 2026 Azayn Labs. All rights reserved.
+
+PROPRIETARY LICENSE
+
+This repository, including its source code, designs, documentation and compiled
+builds (the "Software"), is the property of Azayn Labs. It is published for
+viewing only. It is not open source.
+
+1. What you may do. You may view the source code on GitHub, and you may
+   install and run unmodified builds published by Azayn Labs on devices you
+   own or control, for your personal, non-commercial use.
+
+2. What you may not do. Without prior written permission from Azayn Labs, you
+   may not:
+   a. copy, redistribute, re-upload, mirror, sell, rent, sublicense or
+      otherwise make the Software available to others, in source or compiled
+      form, in whole or in part;
+   b. modify the Software or create derivative works from it;
+   c. use any part of the Software in another product or service; or
+   d. remove or change any copyright or license notice.
+
+3. GitHub. Nothing here limits the rights that GitHub's Terms of Service give
+   to GitHub and its users for public repositories, such as viewing and
+   forking within GitHub. Those terms grant no further rights to the Software.
+
+4. Third-party material. Fonts, libraries and data from others remain under
+   their own licenses, listed in docs/licenses/THIRD_PARTY_NOTICES.txt. This
+   license does not restrict rights granted by those licenses.
+
+5. Termination. Your permission ends automatically if you break these terms.
+   You must then delete all copies of the Software you hold.
+
+6. No warranty. The Software is provided "as is", without warranty of any
+   kind, express or implied. To the extent the law allows, Azayn Labs is not
+   liable for any damages arising from the Software or its use.
+
+All rights not expressly granted are reserved.

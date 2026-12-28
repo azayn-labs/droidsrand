@@ -15,6 +15,21 @@ android {
         versionName = "0.2"
     }
 
+    // Puts the license texts inside the app, as the fonts' license requires.
+    sourceSets["main"].assets.directories.add("../docs/licenses")
+
+    // The release key comes from the environment. Without it, release builds are unsigned.
+    val keystore = System.getenv("RELEASE_KEYSTORE")
+    if (keystore != null) {
+        signingConfigs.create("release") {
+            storeFile = file(keystore)
+            storePassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
+            keyAlias = "release"
+            keyPassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
+        }
+        buildTypes.getByName("release").signingConfig = signingConfigs.getByName("release")
+    }
+
     buildFeatures {
         compose = true
     }

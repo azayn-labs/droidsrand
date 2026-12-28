@@ -1,0 +1,9 @@
+THIRD-PARTY NOTICES
+
+Inter (font)          SIL Open Font License 1.1, see Inter-OFL.txt
+Bebas Neue (font)     SIL Open Font License 1.1, see BebasNeue-OFL.txt
+AndroidX and Jetpack Compose, Kotlin standard library and coroutines
+                      Apache License 2.0, see Apache-2.0.txt
+Weather data          Open-Meteo.com, CC BY 4.0
+                      https://creativecommons.org/licenses/by/4.0/
+World map             Made from Natural Earth data (public domain)
