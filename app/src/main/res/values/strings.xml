@@ -1,18 +1,18 @@
 <resources>
-    <string name="app_name">Standby</string>
+    <string name="app_name">droidstand</string>
     <string name="setup_preview">Preview</string>
 
     <string name="power_title">Power button</string>
-    <string name="power_explain">While the phone is charging on its side, pressing the power button opens Standby. Press again to turn the screen off.</string>
-    <string name="power_needs_top">Standby needs permission to appear on top before this works.</string>
+    <string name="power_explain">While the phone is charging on its side, pressing the power button opens droidstand. Press again to turn the screen off.</string>
+    <string name="power_needs_top">droidstand needs permission to appear on top before this works.</string>
     <string name="power_allow">Allow</string>
     <string name="power_channel">Power button</string>
-    <string name="power_notification">Standby opens when you press the power button while charging</string>
-    <string name="setup_top_missing">Open Settings &gt; Apps &gt; Standby &gt; Appear on top</string>
+    <string name="power_notification">droidstand opens when you press the power button while charging</string>
+    <string name="setup_top_missing">Open Settings &gt; Apps &gt; droidstand &gt; Appear on top</string>
 
     <string name="setup_screensaver">Screen saver</string>
-    <string name="setup_screensaver_on">On. Standby also appears when the screen times out while charging.</string>
-    <string name="setup_screensaver_off">Choose Standby as your screen saver to see it when the screen times out while charging.</string>
+    <string name="setup_screensaver_on">On. droidstand also appears when the screen times out while charging.</string>
+    <string name="setup_screensaver_off">Choose droidstand as your screen saver to see it when the screen times out while charging.</string>
     <string name="setup_open_settings">Open screen saver settings</string>
     <string name="setup_settings_missing">Open Settings &gt; Display &gt; Screen saver</string>
 
@@ -23,7 +23,7 @@
     <string name="weather_search_failed">Couldn\'t search. Check your internet connection.</string>
     <string name="weather_no_match">No city found with that name.</string>
     <string name="weather_credit">Weather data by Open-Meteo.com</string>
-    <string name="weather_choose_city">Choose a city for the weather in the Standby app</string>
+    <string name="weather_choose_city">Choose a city for the weather in the droidstand app</string>
     <string name="weather_waiting">Waiting for the weather</string>
     <string name="weather_updated">Updated %1$s</string>
     <string name="sky_sunny">Sunny</string>

@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "standby"
+rootProject.name = "droidstand"
 include(":app")

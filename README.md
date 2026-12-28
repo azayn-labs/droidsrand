@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/logo.svg" width="150" alt="Night owl logo, one eye open and one asleep"></p>
-<h1 align="center">Standby</h1>
-<p align="center">Lay your phone on its side while it charges, and it becomes a bedside or desk display.</p>
+<h1 align="center">droidstand</h1>
+<p align="center">Lay your phone on its side while it charges, and it becomes a standby screen for your bedside or desk.</p>
 <p align="center"><a href="https://github.com/azayn-labs/droidsrand/releases/latest"><b>Download the latest version</b></a></p>
 
 <p align="center"><img src="docs/screenshots/float-violet.png" width="800" alt="Large overlapping violet and pink digits showing 20:58"></p>
@@ -42,23 +42,23 @@ The screen dims and turns red, so it doesn't light up the room. You can choose:
 
 ## Install
 
-You need Android 12 or later. Standby is built for and tested on the Samsung Galaxy Z Fold7 (cover screen); other
+You need Android 12 or later. droidstand is built for and tested on the Samsung Galaxy Z Fold7 (cover screen); other
 phones should work but are untested.
 
 1. Download the `.apk` file from the [latest release](https://github.com/azayn-labs/droidsrand/releases/latest) and
    open it on your phone. Android may ask you to allow installs from your browser.
-2. Open **Standby** and choose how it starts. You can use both:
-   - **Screen saver:** tap **Open screen saver settings** and pick Standby. It appears when the screen times out
+2. Open **droidstand** and choose how it starts. You can use both:
+   - **Screen saver:** tap **Open screen saver settings** and pick droidstand. It appears when the screen times out
      while charging.
-   - **Power button:** turn it on and allow Standby to appear on top. Pressing the power button then opens Standby
+   - **Power button:** turn it on and allow droidstand to appear on top. Pressing the power button then opens droidstand
      while the phone is charging on its side. Press again to turn the screen off.
 3. Optionally choose a city for the weather, your world clock cities, and photos.
 
-Double-tap the screen to leave Standby.
+Double-tap the screen to leave droidstand.
 
 ## Privacy
 
-There are no accounts, ads or analytics, and your photos stay on your phone. Standby only goes online for the weather:
+There are no accounts, ads or analytics, and your photos stay on your phone. droidstand only goes online for the weather:
 it sends the city name you search for, or the position of the city you chose, to [Open-Meteo](https://open-meteo.com).
 It never asks for your location.
 
