@@ -10,6 +10,7 @@ import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
+import com.azayn.standby.power.PowerButtonService
 import com.azayn.standby.power.StandbySession
 import com.azayn.standby.standby.StandbyScreen
 import com.azayn.standby.standby.setNightBrightness
@@ -41,6 +42,8 @@ class StandbyDreamService : DreamService(), LifecycleOwner, SavedStateRegistryOw
         super.onDreamingStarted()
         lifecycleRegistry.currentState = Lifecycle.State.RESUMED
         StandbySession.shown()
+        // Repairs the power-button watcher if Android stopped it. It may refuse from here; then the next visit to the app does it.
+        runCatching { PowerButtonService.sync(this) }
     }
 
     private fun exit() {
