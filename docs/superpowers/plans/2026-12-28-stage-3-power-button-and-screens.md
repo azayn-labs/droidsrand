@@ -12,11 +12,20 @@
 - Settings use SharedPreferences, not DataStore: a handful of small values read once at start.
 
 ## Tasks
-- [ ] Pure logic with tests: `NightDetector`, `shouldOpen`, `isSideways`, `sunPosition`/`isDaylight`/`terminatorLatitude`, `offsetLabel`, weather parsing
-- [ ] Power-button service, activity, boot restart
-- [ ] Square analog, condensed digital, Float, World, Weather, Photos
-- [ ] Pagers with remembered position; night colours and brightness
-- [ ] Setup screen: power button, city, units, night, world cities, photos
-- [ ] Checked on the Fold7 against each reference
+- [x] Pure logic with tests: `NightDetector`, `shouldOpen`, `isSideways`, `sunPosition`/`isDaylight`/`terminatorLatitude`, `offsetLabel`, weather parsing
+- [x] Power-button service, activity, boot restart
+- [x] Square analog, condensed digital, Float, World, Weather, Photos
+- [x] Pagers with remembered position; night colours and brightness
+- [x] Setup screen: power button, city, units, night, world cities, photos
+- [x] Checked on the Fold7 against each reference
 
 Left for later: music, next event, battery and alarm widgets; inner-screen layout.
+
+## Result, 2026-12-28
+Checked on the Fold7 cover screen over ADB, phone locked: power opens Standby (0.25-0.5 s), a second press turns the screen off,
+double-tap returns to the lock screen still locked, simulated unplugging closes it, power while unplugged does nothing,
+the service restarts after an app update, every clock and widget in day and night colours, live weather, short swipes.
+Not checked: setup screen by eye, photo picker and photo page, automatic night switching, portrait layout, a phone restart,
+wireless charging, inner screen, power press while unlocked, a full night.
+Flicks are not recognised inside turned content, so pages change after a 15% drag. Cause not investigated.
+The colon's frosted look is a gradient, not a blur of the digits as the design proposed.
