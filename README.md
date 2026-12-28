@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/logo.svg" width="150" alt="Night owl logo, one eye open and one asleep"></p>
 <h1 align="center">droidstand</h1>
 <p align="center">Lay your phone on its side while it charges, and it becomes a standby screen for your bedside or desk.</p>
-<p align="center"><a href="https://github.com/azayn-labs/droidsrand/releases/latest"><b>Download the latest version</b></a></p>
+<p align="center"><a href="https://github.com/azayn-labs/droidstand/releases/latest"><b>Download the latest version</b></a></p>
 
 <p align="center"><img src="docs/screenshots/float-violet.png" width="800" alt="Large overlapping violet and pink digits showing 20:58"></p>
 
@@ -45,7 +45,7 @@ The screen dims and turns red, so it doesn't light up the room. You can choose:
 You need Android 12 or later. droidstand is built for and tested on the Samsung Galaxy Z Fold7 (cover screen); other
 phones should work but are untested.
 
-1. Download the `.apk` file from the [latest release](https://github.com/azayn-labs/droidsrand/releases/latest) and
+1. Download the `.apk` file from the [latest release](https://github.com/azayn-labs/droidstand/releases/latest) and
    open it on your phone. Android may ask you to allow installs from your browser.
 2. Open **droidstand** and choose how it starts. You can use both:
    - **Screen saver:** tap **Open screen saver settings** and pick droidstand. It appears when the screen times out
