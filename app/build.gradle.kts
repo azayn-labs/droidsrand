@@ -11,8 +11,8 @@ android {
         applicationId = "com.azayn.standby"
         minSdk = 31
         targetSdk = 37
-        versionCode = 3
-        versionName = "0.2"
+        versionCode = 4
+        versionName = "0.3"
     }
 
     // Puts the license texts inside the app, as the fonts' license requires.
